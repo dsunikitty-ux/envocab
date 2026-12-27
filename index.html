@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 영단어 암기장</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#20283a;font-family:Arial,"Noto Sans KR",sans-serif}
+header{background:#5368db;color:white;padding:23px 18px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;font-size:13px;opacity:.85}
+nav{display:flex;gap:7px;padding:12px;background:white;overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{flex:1;white-space:nowrap;border:0;background:#edf0fa;padding:12px 14px;border-radius:10px;color:#5368db;font-weight:bold}
+nav button.active{background:#5368db;color:white}
+main{max-width:720px;margin:auto;padding:17px}
+.panel{background:white;padding:20px;border-radius:17px;margin-bottom:16px;box-shadow:0 3px 15px #18264b0b}
+h2{font-size:19px;margin:0 0 16px}
+input,textarea{width:100%;padding:13px;border:1px solid #dce0eb;border-radius:10px;font-size:16px;margin-bottom:10px}
+button{cursor:pointer}
+.primary{background:#5368db;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold}
+.secondary{background:#edf0fa;color:#5368db;border:0;padding:11px 14px;border-radius:9px;font-weight:bold}
+.danger{background:#fff0f0;color:#d44}
+.word{padding:14px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:#8991a5;font-size:13px}
+.hidden{display:none!important}
+.meaning{display:block;padding:10px;background:#f4f6fc;border-radius:9px;margin:7px 0}
+.meaning input{width:auto;margin:0 8px 0 0}
+.card{min-height:220px;background:#f1f3ff;border:2px solid #e1e5ff;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;cursor:pointer}
+.card .big{font-size:32px;font-weight:bold;word-break:break-word}
+.card .hint{color:#8b91a5;margin-top:16px}
+.progress{height:9px;background:#e9ebf3;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#5368db}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#f3f5fc;padding:14px 5px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#5368db}
+.stat small{color:#7f879b}
+.full{width:100%}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 나만의 영단어</h1>
+<p>매일 조금씩, 확실하게 외우기</p>
+</header>
+
+<nav>
+<button class="active" onclick="tab('home',this)">홈</button>
+<button onclick="tab('add',this)">단어 추가</button>
+<button onclick="tab('study',this)">학습하기</button>
+<button onclick="tab('books',this)">단어장</button>
+<button onclick="tab('review',this)">복습</button>
+</nav>
+
+<main>
+
+<section id="home">
+<div class="panel">
+<h2>오늘의 학습 현황</h2>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><small>저장 단어</small></div>
+<div class="stat"><strong id="learned">0</strong><small>암기 완료</small></div>
+<div class="stat"><strong id="remaining">0</strong><small>암기 중</small></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>📅 오늘의 단어장</h2>
+<div id="todayInfo"></div>
+<button class="primary" onclick="studyDate(today())">오늘의 단어 학습</button>
+</div>
+
+<div class="panel">
+<h2>📚 전체 단어 검색</h2>
+<input id="allSearch" placeholder="영어 또는 한국어 뜻 검색..." oninput="renderAllWords()">
+<div id="allWords"></div>
+</div>
+
+<div class="panel">
+<h2>🔔 복습할 단어장</h2>
+<div id="homeReview"></div>
+</div>
+</section>
+
+<section id="add" class="hidden">
+<div class="panel">
+<h2>새 단어 추가</h2>
+<input id="english" placeholder="영어 단어 입력 (예: abandon)" onkeydown="if(event.key==='Enter')searchMeaning()">
+<button class="primary" onclick="searchMeaning()">한국어 뜻 검색</button>
+<div id="searchStatus" class="muted" style="margin-top:12px"></div>
+<div id="meaningResults"></div>
+<input id="manualMeaning" placeholder="직접 뜻 입력 (선택)">
+<button class="secondary" onclick="addManual()">직접 입력한 뜻 추가</button>
+</div>
+
+<div class="panel">
+<h2>선택한 뜻</h2>
+<div id="selectedMeanings" class="muted">아직 선택한 뜻이 없습니다.</div>
+<button class="primary" onclick="saveWord()">단어 저장하기</button>
+</div>
+</section>
+
+<section id="study" class="hidden">
+<div class="panel">
+<h2>🎴 플래시카드</h2>
+<div id="studyInfo" class="muted"></div>
+<div class="progress"><div id="studyProgress" style="width:0%"></div></div>
+
+<div class="card" onclick="flipCard()">
+<div id="cardDirection" class="muted"></div>
+<div class="big" id="cardFront">학습할 단어를 선택하세요</div>
+<div class="hint" id="cardHint">카드를 눌러 정답 확인</div>
+<div id="cardBack" class="hidden"></div>
+</div>
+
+<div id="answerControls" class="hidden" style="margin-top:15px">
+<button class="primary full" style="margin-bottom:8px" onclick="markCorrect()">✓ 맞았어요</button>
+<button class="secondary full" onclick="nextCard()">다시 공부하기 / 다음 카드</button>
+</div>
+
+<div style="margin-top:15px;display:flex;gap:8px">
+<button class="secondary" style="flex:1" onclick="startStudy()">목록 섞기</button>
+<button class="secondary" style="flex:1" onclick="tab('books')">단어장 보기</button>
+</div>
+</div>
+</section>
+
+<section id="books" class="hidden">
+<div class="panel">
+<h2>🗂 날짜별 단어장</h2>
+<div id="bookList"></div>
+</div>
+
+<div class="panel">
+<h2>🏆 암기 완료 단어</h2>
+<div id="learnedList"></div>
+</div>
+</section>
+
+<section id="review" class="hidden">
+<div class="panel">
+<h2>🔔 복습 일정</h2>
+<div id="reviewList"></div>
+</div>
+</section>
+
+<script>
+
+const KEY = 'my_vocabulary_app_v1';
+
+let data;
+try {
+  data = JSON.parse(localStorage.getItem(KEY)) || {};
+} catch (e) {
+  data = {};
+}
+
+data.words = Array.isArray(data.words) ? data.words : [];
+data.books = data.books || {};
+
+let selected = [];
+let candidates = [];
+let queue = [];
+let current = null;
+let flipped = false;
+let direction = 'enko';
+let studyDateKey = today();
+
+function today() {
+  return new Date().toLocaleDateString('sv-SE');
+}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+  render();
+}
+
+function tab(id, btn) {
+  document.querySelectorAll('main section').forEach(s => {
+    s.classList.add('hidden');
+  });
+
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  section.classList.remove('hidden');
+
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  if (btn) btn.classList.add('active');
+
+  if (id === 'study') {
+    startStudy();
+  }
+
+  render();
+}
+
+function addManual() {
+  const meaning = document.getElementById('manualMeaning').value.trim();
+
+  if (!meaning) {
+    alert('뜻을 입력하세요.');
+    return;
+  }
+
+  if (!selected.includes(meaning)) {
+    selected.push(meaning);
+  }
+
+  document.getElementById('manualMeaning').value = '';
+  updateSelected();
+}
+
+function updateSelected() {
+  document.getElementById('selectedMeanings').textContent =
+    selected.length ? selected.join(', ') : '아직 선택한 뜻이 없습니다.';
+}
+
+// 한국어 뜻 검색 기능
+async function searchMeaning() {
+  const word = document.getElementById('english').value.trim();
+
+  if (!word) {
+    alert('영어 단어를 입력해 주세요.');
+    return;
+  }
+
+  const status = document.getElementById('searchStatus');
+  const results = document.getElementById('meaningResults');
+
+  status.textContent = '한국어 뜻을 검색하고 있습니다...';
+  results.innerHTML = '';
+
+  try {
+    const url =
+      'https://api.mymemory.translated.net/get?q=' +
+      encodeURIComponent(word) +
+      '&langpair=en|ko';
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('검색에 실패했습니다.');
+    }
+
+    const result = await response.json();
+
+    const meaning = result.responseData?.translatedText;
+
+    if (
+      !meaning ||
+      result.responseStatus !== 200 ||
+      meaning.toLowerCase() === word.toLowerCase()
+    ) {
+      throw new Error('뜻을 찾지 못했습니다.');
+    }
+
+    candidates = [meaning];
+
+    results.innerHTML = `
+      <div class="meaning">
+        <label>
+          <input type="checkbox" id="meaningCheck" checked>
+          ${escapeHTML(meaning)}
+        </label>
+      </div>
+      <button class="secondary" onclick="selectMeaning()">
+        이 뜻 선택하기
+      </button>
+    `;
+
+    status.textContent = '번역 결과를 찾았습니다!';
+
+  } catch (error) {
+    status.textContent =
+      '자동 검색에 실패했습니다. 직접 뜻을 입력해 주세요.';
+
+    results.innerHTML = '';
+  }
+}
+
+// 검색된 뜻 선택
+function selectMeaning() {
+  const check = document.getElementById('meaningCheck');
+
+  if (!check || !check.checked) {
+    alert('뜻을 선택해 주세요.');
+    return;
+  }
+
+  const meaning = candidates[0];
+
+  if (!selected.includes(meaning)) {
+    selected.push(meaning);
+  }
+
+  updateSelected();
+
+  document.getElementById('searchStatus').textContent =
+    '뜻이 선택되었습니다!';
+}
+
+// 단어 저장
+function saveWord() {
+  const en = document.getElementById('english').value.trim().toLowerCase();
+
+  if (!en || !selected.length) {
+    alert('영어 단어와 뜻을 입력하세요.');
+    return;
+  }
+
+  const date = today();
+
+  if (!data.books[date]) {
+    data.books[date] = {
+      created: date,
+      completed: null
+    };
+  }
+
+  selected.forEach(meaning => {
+    if (data.words.some(w => w.en === en && w.meaning === meaning)) {
+      return;
+    }
+
+    data.words.push({
+      id: Date.now() + Math.random(),
+      en,
+      meaning,
+      date,
+      enko: 0,
+      koen: 0,
+      learned: false,
+      completed: null
+    });
+  });
+
+  selected = [];
+  candidates = [];
+
+  document.getElementById('english').value = '';
+  document.getElementById('meaningResults').innerHTML = '';
+  document.getElementById('searchStatus').textContent = '저장되었습니다!';
+
+  updateSelected();
+  save();
+}
+
+// 학습 시작
+function startStudy() {
+  queue = data.words.filter(w =>
+    w.date === studyDateKey && !w.learned
+  );
+
+  current = null;
+  flipped = false;
+
+  showCard();
+}
+
+function showCard() {
+  const remaining = data.words.filter(w =>
+    w.date === studyDateKey && !w.learned
+  );
+
+  document.getElementById('studyInfo').textContent =
+    studyDateKey + ' · 남은 단어: ' + remaining.length + '개';
+
+  const total = data.words.filter(w =>
+    w.date === studyDateKey
+  ).length;
+
+  const done = total - remaining.length;
+
+  document.getElementById('studyProgress').style.width =
+    (total ? done / total * 100 : 100) + '%';
+
+  if (!queue.length) {
+    current = null;
+
+    document.getElementById('cardFront').textContent =
+      remaining.length ? '학습할 단어가 없습니다.' : '🎉 학습 완료!';
+
+    document.getElementById('cardDirection').textContent = '';
+    document.getElementById('cardHint').textContent = '단어를 추가해 보세요.';
+    document.getElementById('answerControls').classList.add('hidden');
+
+    return;
+  }
+
+  current = queue[0];
+  flipped = false;
+  direction = Math.random() < 0.5 ? 'enko' : 'koen';
+
+  displayCard();
+}
+
+function displayCard() {
+  if (!current) return;
+
+  document.getElementById('cardDirection').textContent =
+    direction === 'enko' ? '영어 → 한국어' : '한국어 → 영어';
+
+  document.getElementById('cardFront').textContent =
+    flipped
+      ? (direction === 'enko' ? current.meaning : current.en)
+      : (direction === 'enko' ? current.en : current.meaning);
+
+  document.getElementById('cardHint').textContent =
+    flipped ? '정답을 확인하세요.' : '카드를 눌러 정답 확인';
+
+  document.getElementById('answerControls').classList.toggle(
+    'hidden',
+    !flipped
+  );
+}
+
+function flipCard() {
+  if (!current || flipped) return;
+
+  flipped = true;
+  displayCard();
+}
+
+function markCorrect() {
+  if (!current || !flipped) return;
+
+  if (direction === 'enko') {
+    current.enko++;
+  } else {
+    current.koen++;
+  }
+
+  if (current.enko >= 2 && current.koen >= 2) {
+    current.learned = true;
+    current.completed = today();
+  } else {
+    queue.push(current);
+  }
+
+  queue.shift();
+  current = null;
+
+  save();
+  showCard();
+}
+
+function nextCard() {
+  if (!queue.length) return showCard();
+
+  const first = queue.shift();
+  queue.push(first);
+
+  current = null;
+  showCard();
+}
+
+function studyDate(date) {
+  studyDateKey = date;
+
+  document.querySelectorAll('main section').forEach(s =>
+    s.classList.add('hidden')
+  );
+
+  document.getElementById('study').classList.remove('hidden');
+
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  document.querySelectorAll('nav button')[2].classList.add('active');
+
+  startStudy();
+}
+
+function studySingle(id) {
+  const word = data.words.find(w => String(w.id) === String(id));
+
+  if (!word) return;
+
+  studyDateKey = word.date;
+
+  queue = [
+    word,
+    ...data.words.filter(w =>
+      w.date === word.date &&
+      !w.learned &&
+      w.id !== word.id
+    )
+  ];
+
+  document.querySelectorAll('main section').forEach(s =>
+    s.classList.add('hidden')
+  );
+
+  document.getElementById('study').classList.remove('hidden');
+
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  document.querySelectorAll('nav button')[2].classList.add('active');
+
+  startStudy();
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[c]);
+}
+
+function renderAllWords() {
+  const q = (
+    document.getElementById('allSearch')?.value || ''
+  ).toLowerCase();
+
+  const words = data.words.filter(w =>
+    w.en.toLowerCase().includes(q) ||
+    w.meaning.toLowerCase().includes(q)
+  );
+
+  document.getElementById('allWords').innerHTML =
+    words.map(w => `
+      <div class="word">
+        <div>
+          <b>${escapeHTML(w.en)}</b><br>
+          <span class="muted">${escapeHTML(w.meaning)}</span><br>
+          <span class="muted">
+            ${w.date} · ${w.learned ? '암기 완료' : '암기 중'}
+          </span>
+        </div>
+        <button class="secondary"
+          onclick="studySingle('${w.id}')">
+          학습
+        </button>
+      </div>
+    `).join('') || '<p class="muted">검색 결과가 없습니다.</p>';
+}
+
+function reviewHTML() {
+  return '<p class="muted">단어장을 모두 암기하면 복습 일정을 확인할 수 있습니다.</p>';
+}
+
+function render() {
+  const words = data.words;
+  const learned = words.filter(w => w.learned);
+
+  document.getElementById('total').textContent = words.length;
+  document.getElementById('learned').textContent = learned.length;
+  document.getElementById('remaining').textContent =
+    words.length - learned.length;
+
+  const todayWords = words.filter(w => w.date === today());
+
+  document.getElementById('todayInfo').textContent =
+    todayWords.length
+      ? todayWords.length + '개 단어 · 암기 완료 ' +
+        todayWords.filter(w => w.learned).length + '개'
+      : '오늘 추가한 단어가 없습니다.';
+
+  renderAllWords();
+
+  document.getElementById('homeReview').innerHTML = reviewHTML();
+  document.getElementById('reviewList').innerHTML = reviewHTML();
+
+  document.getElementById('bookList').innerHTML =
+    Object.keys(data.books).sort().reverse().map(date => {
+      const list = words.filter(w => w.date === date);
+
+      return `
+        <div class="word">
+          <div>
+            <b>${date}</b><br>
+            <span class="muted">
+              ${list.length}개 단어 · 암기 완료
+              ${list.filter(w => w.learned).length}개
+            </span>
+          </div>
+          <button class="secondary"
+            onclick="studyDate('${date}')">
+            학습
+          </button>
+        </div>
+      `;
+    }).join('') || '<p class="muted">아직 단어장이 없습니다.</p>';
+
+  document.getElementById('learnedList').innerHTML =
+    learned.map(w => `
+      <div class="word">
+        <div>
+          <b>${escapeHTML(w.en)}</b><br>
+          ${escapeHTML(w.meaning)}
+        </div>
+        <span class="muted">완료</span>
+      </div>
+    `).join('') ||
+    '<p class="muted">암기 완료 단어가 없습니다.</p>';
+}
+
+render();
+
+</script>
+</main>
+</body>
+</html>
