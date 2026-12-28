@@ -1,43 +1,323 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나만의 영단어 암기장</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6fb;color:#20283a;font-family:Arial,"Noto Sans KR",sans-serif}
-header{background:#5368db;color:white;padding:23px 18px;text-align:center}
+
+body{
+ margin:0;
+ background:#f4f6fb;
+ color:#20283a;
+ font-family:Arial,"Noto Sans KR",sans-serif
+}
+
+header{
+ background:#5368db;
+ color:white;
+ padding:23px 18px;
+ text-align:center
+}
+
 header h1{margin:0;font-size:25px}
 header p{margin:8px 0 0;font-size:13px;opacity:.85}
-nav{display:flex;gap:7px;padding:12px;background:white;overflow-x:auto;position:sticky;top:0;z-index:5}
-nav button{flex:1;white-space:nowrap;border:0;background:#edf0fa;padding:12px 14px;border-radius:10px;color:#5368db;font-weight:bold}
-nav button.active{background:#5368db;color:white}
+
+nav{
+ display:flex;
+ gap:7px;
+ padding:12px;
+ background:white;
+ overflow-x:auto;
+ position:sticky;
+ top:0;
+ z-index:5
+}
+
+nav button{
+ flex:1;
+ white-space:nowrap;
+ border:0;
+ background:#edf0fa;
+ padding:12px 14px;
+ border-radius:10px;
+ color:#5368db;
+ font-weight:bold
+}
+
+nav button.active{
+ background:#5368db;
+ color:white
+}
+
 main{max-width:720px;margin:auto;padding:17px}
-.panel{background:white;padding:20px;border-radius:17px;margin-bottom:16px;box-shadow:0 3px 15px #18264b0b}
+
+.panel{
+ background:white;
+ padding:20px;
+ border-radius:17px;
+ margin-bottom:16px;
+ box-shadow:0 3px 15px #18264b0b
+}
+
 h2{font-size:19px;margin:0 0 16px}
-input,textarea{width:100%;padding:13px;border:1px solid #dce0eb;border-radius:10px;font-size:16px;margin-bottom:10px}
+
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #dce0eb;
+ border-radius:10px;
+ font-size:16px;
+ margin-bottom:10px;
+ background:white;
+ color:#20283a
+}
+
 button{cursor:pointer}
-.primary{background:#5368db;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold}
-.secondary{background:#edf0fa;color:#5368db;border:0;padding:11px 14px;border-radius:9px;font-weight:bold}
-.danger{background:#fff0f0;color:#d44}
-.word{padding:14px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.primary{
+ background:#5368db;
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:10px;
+ font-weight:bold
+}
+
+.secondary{
+ background:#edf0fa;
+ color:#5368db;
+ border:0;
+ padding:11px 14px;
+ border-radius:9px;
+ font-weight:bold
+}
+
+.danger{
+ background:#fff0f0;
+ color:#d44;
+ border:0;
+ padding:10px;
+ border-radius:9px
+}
+
+.word{
+ padding:14px 0;
+ border-bottom:1px solid #eee;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px
+}
+
 .muted{color:#8991a5;font-size:13px}
 .hidden{display:none!important}
-.meaning{display:block;padding:10px;background:#f4f6fc;border-radius:9px;margin:7px 0}
-.meaning input{width:auto;margin:0 8px 0 0}
-.card{min-height:220px;background:#f1f3ff;border:2px solid #e1e5ff;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;cursor:pointer}
-.card .big{font-size:32px;font-weight:bold;word-break:break-word}
+
+.card{
+ min-height:220px;
+ background:#f1f3ff;
+ border:2px solid #e1e5ff;
+ border-radius:18px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:25px;
+ cursor:pointer
+}
+
+.card .big{
+ font-size:32px;
+ font-weight:bold;
+ word-break:break-word
+}
+
 .card .hint{color:#8b91a5;margin-top:16px}
-.progress{height:9px;background:#e9ebf3;border-radius:10px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:#5368db}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#f3f5fc;padding:14px 5px;border-radius:12px;text-align:center}
-.stat strong{display:block;font-size:23px;color:#5368db}
+
+.progress{
+ height:9px;
+ background:#e9ebf3;
+ border-radius:10px;
+ overflow:hidden;
+ margin:12px 0
+}
+
+.progress div{
+ height:100%;
+ background:#5368db;
+ transition:width .2s
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px
+}
+
+.stat{
+ background:#f3f5fc;
+ padding:14px 5px;
+ border-radius:12px;
+ text-align:center
+}
+
+.stat strong{
+ display:block;
+ font-size:23px;
+ color:#5368db
+}
+
 .stat small{color:#7f879b}
+
 .full{width:100%}
+
+.book-folder{
+ background:#f7f8fd;
+ border:1px solid #e6e9f2;
+ border-radius:12px;
+ padding:15px;
+ margin-bottom:10px
+}
+
+.book-folder summary{
+ cursor:pointer;
+ font-weight:bold;
+ color:#34416d;
+ list-style:none
+}
+
+.book-folder summary::-webkit-details-marker{display:none}
+
+.folder-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px
+}
+
+.folder-content{
+ padding-top:12px
+}
+
+.folder-info{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:8px
+}
+
+.tag{
+ background:#edf0fa;
+ color:#5368db;
+ padding:5px 9px;
+ border-radius:7px;
+ font-size:12px
+}
+
+.review-date{
+ border-left:4px solid #5368db;
+ padding-left:12px;
+ margin-bottom:15px
+}
+
+.book-select-info{
+ background:#f3f5fc;
+ border-radius:10px;
+ padding:13px;
+ margin-bottom:12px
+}
+
+.empty{
+ text-align:center;
+ color:#8991a5;
+ padding:20px 5px;
+ font-size:14px
+}
+
+@media(max-width:480px){
+ main{padding:12px}
+ .panel{padding:16px}
+ .card .big{font-size:27px}
+}
+
+/* 날짜별 캘린더 */
+
+.calendar-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+}
+
+.calendar-header h3{
+ margin:0;
+ font-size:18px;
+}
+
+.calendar-grid{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+}
+
+.calendar-day{
+ min-height:65px;
+ border:0;
+ border-radius:10px;
+ background:#f5f6fb;
+ color:#20283a;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ padding:6px 2px;
+}
+
+.calendar-day.selected{
+ background:#5368db;
+ color:white;
+}
+
+.calendar-day.today{
+ border:2px solid #5368db;
+}
+
+.calendar-day.empty{
+ background:transparent;
+ pointer-events:none;
+}
+
+.calendar-day .count{
+ font-size:10px;
+ color:#5368db;
+}
+
+.calendar-day.selected .count{
+ color:white;
+}
+
+.calendar-weekday{
+ text-align:center;
+ padding:8px 0;
+ font-size:12px;
+ font-weight:bold;
+ color:#8991a5;
+}
+
+@media(max-width:400px){
+ .calendar-day{
+  min-height:55px;
+ }
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
@@ -56,559 +336,1152 @@ button{cursor:pointer}
 <main>
 
 <section id="home">
+
 <div class="panel">
 <h2>오늘의 학습 현황</h2>
+
 <div class="stats">
-<div class="stat"><strong id="total">0</strong><small>저장 단어</small></div>
-<div class="stat"><strong id="learned">0</strong><small>암기 완료</small></div>
-<div class="stat"><strong id="remaining">0</strong><small>암기 중</small></div>
+<div class="stat">
+<strong id="total">0</strong>
+<small>저장 단어</small>
+</div>
+
+<div class="stat">
+<strong id="learned">0</strong>
+<small>암기 완료</small>
+</div>
+
+<div class="stat">
+<strong id="remaining">0</strong>
+<small>암기 중</small>
+</div>
 </div>
 </div>
 
 <div class="panel">
 <h2>📅 오늘의 단어장</h2>
 <div id="todayInfo"></div>
-<button class="primary" onclick="studyDate(today())">오늘의 단어 학습</button>
+<button class="primary full" onclick="studyDate(today())">
+오늘의 단어 학습
+</button>
+</div>
+
+<div class="panel">
+<h2>🔔 오늘 복습할 단어</h2>
+<div id="homeReview"></div>
+<button class="primary full" onclick="startReview()">
+복습 시작
+</button>
 </div>
 
 <div class="panel">
 <h2>📚 전체 단어 검색</h2>
-<input id="allSearch" placeholder="영어 또는 한국어 뜻 검색..." oninput="renderAllWords()">
+<input id="allSearch"
+placeholder="영어 또는 한국어 뜻 검색..."
+oninput="renderAllWords()">
 <div id="allWords"></div>
 </div>
 
-<div class="panel">
-<h2>🔔 복습할 단어장</h2>
-<div id="homeReview"></div>
-</div>
 </section>
 
 <section id="add" class="hidden">
+
 <div class="panel">
 <h2>새 단어 추가</h2>
-<input id="english" placeholder="영어 단어 입력 (예: abandon)" onkeydown="if(event.key==='Enter')searchMeaning()">
-<button class="primary" onclick="searchMeaning()">한국어 뜻 검색</button>
-<div id="searchStatus" class="muted" style="margin-top:12px"></div>
-<div id="meaningResults"></div>
-<input id="manualMeaning" placeholder="직접 뜻 입력 (선택)">
-<button class="secondary" onclick="addManual()">직접 입력한 뜻 추가</button>
+
+<input id="english" placeholder="영어 단어 입력">
+
+<input id="manualMeaning"
+placeholder="한국어 뜻 직접 입력">
+
+<button class="primary full" onclick="addManual()">
+뜻 추가하기
+</button>
+
+<div id="selectedMeanings" class="muted">
+아직 입력한 뜻이 없습니다.
+</div>
 </div>
 
 <div class="panel">
 <h2>선택한 뜻</h2>
-<div id="selectedMeanings" class="muted">아직 선택한 뜻이 없습니다.</div>
-<button class="primary" onclick="saveWord()">단어 저장하기</button>
+
+<div id="selectedList"></div>
+
+<button class="primary full" onclick="saveWord()">
+단어 저장하기
+</button>
 </div>
+
 </section>
 
 <section id="study" class="hidden">
-<div class="panel">
-<h2>🎴 플래시카드</h2>
-<div id="studyInfo" class="muted"></div>
-<div class="progress"><div id="studyProgress" style="width:0%"></div></div>
 
-<div class="card" onclick="flipCard()">
-<div id="cardDirection" class="muted"></div>
-<div class="big" id="cardFront">학습할 단어를 선택하세요</div>
-<div class="hint" id="cardHint">카드를 눌러 정답 확인</div>
-<div id="cardBack" class="hidden"></div>
+<div class="panel">
+
+<h2 id="studyTitle">🎴 플래시카드</h2>
+
+<div id="studyInfo" class="muted"></div>
+
+<div class="progress">
+<div id="studyProgress" style="width:0%"></div>
 </div>
 
-<div id="answerControls" class="hidden" style="margin-top:15px">
-<button class="primary full" style="margin-bottom:8px" onclick="markCorrect()">✓ 맞았어요</button>
-<button class="secondary full" onclick="nextCard()">다시 공부하기 / 다음 카드</button>
+<div class="card" onclick="flipCard()">
+
+<div id="cardDirection" class="muted"></div>
+
+<div class="big" id="cardFront">
+학습할 단어를 선택하세요
+</div>
+
+<div class="hint" id="cardHint">
+카드를 눌러 정답 확인
+</div>
+
+</div>
+
+<div id="answerControls" class="hidden"
+style="margin-top:15px">
+
+<button class="primary full"
+style="margin-bottom:8px"
+onclick="markCorrect()">
+✓ 맞았어요
+</button>
+
+<button class="secondary full" onclick="nextCard()">
+다시 공부하기 / 다음 카드
+</button>
+
 </div>
 
 <div style="margin-top:15px;display:flex;gap:8px">
-<button class="secondary" style="flex:1" onclick="startStudy()">목록 섞기</button>
-<button class="secondary" style="flex:1" onclick="tab('books')">단어장 보기</button>
+
+<button class="secondary" style="flex:1"
+onclick="startStudy()">
+목록 섞기
+</button>
+
+<button class="secondary" style="flex:1"
+onclick="tab('books')">
+단어장 보기
+</button>
+
 </div>
+
 </div>
 </section>
 
 <section id="books" class="hidden">
+
 <div class="panel">
-<h2>🗂 날짜별 단어장</h2>
-<div id="bookList"></div>
+
+<h2>📅 날짜별 단어장</h2>
+
+<div class="calendar-header">
+
+<button class="secondary" onclick="changeMonth(-1)">
+❮
+</button>
+
+<h3 id="calendarTitle"></h3>
+
+<button class="secondary" onclick="changeMonth(1)">
+❯
+</button>
+
+</div>
+
+<button class="secondary full"
+onclick="goToday()"
+style="margin-bottom:15px">
+오늘 날짜로 이동
+</button>
+
+<div id="calendar"></div>
+
 </div>
 
 <div class="panel">
-<h2>🏆 암기 완료 단어</h2>
-<div id="learnedList"></div>
+
+<h2>📚 선택한 날짜의 단어</h2>
+
+<div id="selectedBookContent">
+<p class="muted">달력에서 날짜를 선택하세요.</p>
 </div>
+
+</div>
+
+<div class="panel">
+
+<h2>🏆 암기 완료 단어</h2>
+
+<div id="learnedList"></div>
+
+</div>
+
 </section>
 
 <section id="review" class="hidden">
+
 <div class="panel">
-<h2>🔔 복습 일정</h2>
+
+<h2>🔔 날짜별 복습 일정</h2>
+
+<p class="muted">
+복습 예정일별로 단어가 자동으로 정리됩니다.
+날짜를 눌러 단어 목록을 확인하세요.
+</p>
+
 <div id="reviewList"></div>
+
+<button class="primary full" onclick="startReview()">
+복습 시작하기
+</button>
+
 </div>
+
 </section>
+
+</main>
 
 <script>
 
-const KEY = 'my_vocabulary_app_v1';
+const KEY='my_vocabulary_app_v3';
+
+// ==============================
+// 1. 데이터 불러오기
+// ==============================
 
 let data;
-try {
-  data = JSON.parse(localStorage.getItem(KEY)) || {};
-} catch (e) {
-  data = {};
+
+try{
+ data=JSON.parse(localStorage.getItem(KEY))||{
+  words:[],
+  books:{}
+ };
+}catch(e){
+ data={words:[],books:{}};
 }
 
-data.words = Array.isArray(data.words) ? data.words : [];
-data.books = data.books || {};
+data.words=Array.isArray(data.words)?data.words:[];
+data.books=data.books||{};
 
-let selected = [];
-let candidates = [];
-let queue = [];
-let current = null;
-let flipped = false;
-let direction = 'enko';
-let studyDateKey = today();
+let selected=[];
+let queue=[];
+let current=null;
+let flipped=false;
+let direction='enko';
 
-function today() {
-  return new Date().toLocaleDateString('sv-SE');
+let studyDateKey=today();
+let reviewMode=false;
+
+let calendarDate=new Date(today()+'T12:00:00');
+let selectedBookDate=today();
+
+
+// ==============================
+// 2. 날짜 관련 기능
+// ==============================
+
+function today(){
+ return new Date().toLocaleDateString('sv-SE');
 }
 
-function save() {
-  localStorage.setItem(KEY, JSON.stringify(data));
-  render();
+function addDays(date,n){
+
+ const d=new Date(date+'T12:00:00');
+
+ d.setDate(d.getDate()+n);
+
+ return d.toLocaleDateString('sv-SE');
 }
 
-function tab(id, btn) {
-  document.querySelectorAll('main section').forEach(s => {
-    s.classList.add('hidden');
+function escapeHTML(s){
+
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[c]);
+
+}
+
+
+// ==============================
+// 3. 저장 및 화면 이동
+// ==============================
+
+function save(){
+
+ localStorage.setItem(KEY,JSON.stringify(data));
+
+ render();
+}
+
+function tab(id,btn){
+
+ document.querySelectorAll('main section')
+ .forEach(s=>s.classList.add('hidden'));
+
+ document.getElementById(id).classList.remove('hidden');
+
+ document.querySelectorAll('nav button')
+ .forEach(b=>b.classList.remove('active'));
+
+ if(btn)btn.classList.add('active');
+
+ if(id==='study')startStudy();
+
+ render();
+}
+
+
+// ==============================
+// 4. 단어 추가
+// ==============================
+
+function addManual(){
+
+ const en=document.getElementById('english')
+ .value.trim().toLowerCase();
+
+ const meaning=document.getElementById('manualMeaning')
+ .value.trim();
+
+ if(!en||!meaning){
+  return alert('영어와 뜻을 모두 입력하세요.');
+ }
+
+ if(selected.some(x=>x.en===en&&x.meaning===meaning)){
+  return alert('이미 추가한 뜻입니다.');
+ }
+
+ selected.push({en,meaning});
+
+ document.getElementById('manualMeaning').value='';
+
+ updateSelected();
+}
+
+function updateSelected(){
+
+ document.getElementById('selectedMeanings').textContent=
+ selected.length?
+ selected.map(x=>x.meaning).join(', '):
+ '아직 입력한 뜻이 없습니다.';
+
+ document.getElementById('selectedList').innerHTML=
+
+ selected.map((x,i)=>`
+
+ <div class="word">
+
+ <span>
+ ${escapeHTML(x.en)} - ${escapeHTML(x.meaning)}
+ </span>
+
+ <button class="danger"
+ onclick="removeSelected(${i})">
+ 삭제
+ </button>
+
+ </div>
+
+ `).join('');
+}
+
+function removeSelected(i){
+
+ selected.splice(i,1);
+
+ updateSelected();
+}
+
+function saveWord(){
+
+ if(!selected.length){
+  return alert('단어를 추가하세요.');
+ }
+
+ const date=today();
+
+ data.books[date]??={created:date};
+
+ selected.forEach(x=>{
+
+  if(data.words.some(w=>
+   w.en===x.en&&w.meaning===x.meaning
+  ))return;
+
+  data.words.push({
+
+   id:Date.now()+Math.random(),
+
+   en:x.en,
+   meaning:x.meaning,
+
+   date,
+
+   enko:0,
+   koen:0,
+
+   learned:false,
+   completed:null,
+
+   reviewStage:0,
+   reviewDates:[],
+   reviewDone:[]
+
   });
 
-  const section = document.getElementById(id);
-  if (!section) return;
+ });
 
-  section.classList.remove('hidden');
+ selected=[];
 
-  document.querySelectorAll('nav button').forEach(b => {
-    b.classList.remove('active');
-  });
+ document.getElementById('english').value='';
 
-  if (btn) btn.classList.add('active');
+ updateSelected();
 
-  if (id === 'study') {
-    startStudy();
-  }
+ save();
 
-  render();
+ alert('단어가 저장되었습니다!');
 }
 
-function addManual() {
-  const meaning = document.getElementById('manualMeaning').value.trim();
 
-  if (!meaning) {
-    alert('뜻을 입력하세요.');
-    return;
-  }
+// ==============================
+// 5. 플래시카드 학습
+// ==============================
 
-  if (!selected.includes(meaning)) {
-    selected.push(meaning);
-  }
+function startStudy(){
 
-  document.getElementById('manualMeaning').value = '';
-  updateSelected();
+ reviewMode=false;
+
+ document.getElementById('studyTitle').textContent=
+ '🎴 플래시카드';
+
+ queue=data.words.filter(w=>
+  w.date===studyDateKey&&!w.learned
+ );
+
+ queue.sort(()=>Math.random()-.5);
+
+ showCard();
 }
 
-function updateSelected() {
-  document.getElementById('selectedMeanings').textContent =
-    selected.length ? selected.join(', ') : '아직 선택한 뜻이 없습니다.';
+function startReview(){
+
+ reviewMode=true;
+
+ queue=data.words.flatMap(w=>{
+
+  if(!w.learned||w.reviewStage>=3)return [];
+
+  const stage=w.reviewStage;
+
+  if(!w.reviewDates[stage]||
+     w.reviewDates[stage]>today())return [];
+
+  const done=w.reviewDone[stage]||{};
+
+  return ['enko','koen']
+  .filter(dir=>!done[dir])
+  .map(dir=>({
+   word:w,
+   stage,
+   dir
+  }));
+
+ });
+
+ if(!queue.length){
+
+  reviewMode=false;
+
+  return alert('오늘 복습할 단어가 없습니다.');
+ }
+
+ document.querySelectorAll('main section')
+ .forEach(s=>s.classList.add('hidden'));
+
+ document.getElementById('study').classList.remove('hidden');
+
+ document.querySelectorAll('nav button')
+ .forEach(b=>b.classList.remove('active'));
+
+ document.querySelectorAll('nav button')[2]
+ .classList.add('active');
+
+ document.getElementById('studyTitle').textContent=
+ '🔔 단어 복습';
+
+ showCard();
 }
 
-// 한국어 뜻 검색 기능
-async function searchMeaning() {
-  const word = document.getElementById('english').value.trim();
+function showCard(){
 
-  if (!word) {
-    alert('영어 단어를 입력해 주세요.');
-    return;
-  }
+ current=null;
+ flipped=false;
 
-  const status = document.getElementById('searchStatus');
-  const results = document.getElementById('meaningResults');
+ const total=queue.length;
 
-  status.textContent = '한국어 뜻을 검색하고 있습니다...';
-  results.innerHTML = '';
+ document.getElementById('studyInfo').textContent=
+ (reviewMode?'복습 남은 카드: ':'남은 단어: ')+total+'개';
 
-  try {
-    const url =
-      'https://api.mymemory.translated.net/get?q=' +
-      encodeURIComponent(word) +
-      '&langpair=en|ko';
+ document.getElementById('studyProgress').style.width='0%';
 
-    const response = await fetch(url);
+ if(!total){
 
-    if (!response.ok) {
-      throw new Error('검색에 실패했습니다.');
-    }
+  document.getElementById('cardFront').textContent=
+  '🎉 학습 완료!';
 
-    const result = await response.json();
+  document.getElementById('cardDirection').textContent='';
 
-    const meaning = result.responseData?.translatedText;
+  document.getElementById('cardHint').textContent=
+  '수고했습니다!';
 
-    if (
-      !meaning ||
-      result.responseStatus !== 200 ||
-      meaning.toLowerCase() === word.toLowerCase()
-    ) {
-      throw new Error('뜻을 찾지 못했습니다.');
-    }
+  document.getElementById('answerControls')
+  .classList.add('hidden');
 
-    candidates = [meaning];
+  document.getElementById('studyInfo').textContent=
+  reviewMode?
+  '오늘의 복습을 완료했습니다!':
+  '오늘의 학습을 완료했습니다!';
 
-    results.innerHTML = `
-      <div class="meaning">
-        <label>
-          <input type="checkbox" id="meaningCheck" checked>
-          ${escapeHTML(meaning)}
-        </label>
-      </div>
-      <button class="secondary" onclick="selectMeaning()">
-        이 뜻 선택하기
-      </button>
-    `;
+  return;
+ }
 
-    status.textContent = '번역 결과를 찾았습니다!';
+ if(reviewMode){
 
-  } catch (error) {
-    status.textContent =
-      '자동 검색에 실패했습니다. 직접 뜻을 입력해 주세요.';
+  current=queue[0].word;
+  direction=queue[0].dir;
 
-    results.innerHTML = '';
-  }
+ }else{
+
+  current=queue[0];
+  direction=Math.random()<.5?'enko':'koen';
+
+ }
+
+ displayCard();
 }
 
-// 검색된 뜻 선택
-function selectMeaning() {
-  const check = document.getElementById('meaningCheck');
+function displayCard(){
 
-  if (!check || !check.checked) {
-    alert('뜻을 선택해 주세요.');
-    return;
-  }
+ document.getElementById('cardDirection').textContent=
+ direction==='enko'?
+ '영어 → 한국어':
+ '한국어 → 영어';
 
-  const meaning = candidates[0];
+ document.getElementById('cardFront').textContent=
+ flipped?
+ (direction==='enko'?current.meaning:current.en):
+ (direction==='enko'?current.en:current.meaning);
 
-  if (!selected.includes(meaning)) {
-    selected.push(meaning);
-  }
+ document.getElementById('cardHint').textContent=
+ flipped?
+ '정답을 확인하세요.':
+ '카드를 눌러 정답 확인';
 
-  updateSelected();
-
-  document.getElementById('searchStatus').textContent =
-    '뜻이 선택되었습니다!';
+ document.getElementById('answerControls')
+ .classList.toggle('hidden',!flipped);
 }
 
-// 단어 저장
-function saveWord() {
-  const en = document.getElementById('english').value.trim().toLowerCase();
+function flipCard(){
 
-  if (!en || !selected.length) {
-    alert('영어 단어와 뜻을 입력하세요.');
-    return;
+ if(!current||flipped)return;
+
+ flipped=true;
+
+ displayCard();
+}
+
+function markCorrect(){
+
+ if(!current||!flipped)return;
+
+ if(reviewMode){
+
+  const item=queue.shift();
+
+  const w=item.word;
+  const stage=item.stage;
+
+  w.reviewDone[stage]??={};
+
+  w.reviewDone[stage][item.dir]=true;
+
+  if(w.reviewDone[stage].enko&&
+     w.reviewDone[stage].koen){
+
+   w.reviewStage=stage+1;
   }
 
-  const date = today();
-
-  if (!data.books[date]) {
-    data.books[date] = {
-      created: date,
-      completed: null
-    };
-  }
-
-  selected.forEach(meaning => {
-    if (data.words.some(w => w.en === en && w.meaning === meaning)) {
-      return;
-    }
-
-    data.words.push({
-      id: Date.now() + Math.random(),
-      en,
-      meaning,
-      date,
-      enko: 0,
-      koen: 0,
-      learned: false,
-      completed: null
-    });
-  });
-
-  selected = [];
-  candidates = [];
-
-  document.getElementById('english').value = '';
-  document.getElementById('meaningResults').innerHTML = '';
-  document.getElementById('searchStatus').textContent = '저장되었습니다!';
-
-  updateSelected();
   save();
-}
 
-// 학습 시작
-function startStudy() {
-  queue = data.words.filter(w =>
-    w.date === studyDateKey && !w.learned
-  );
+ }else{
 
-  current = null;
-  flipped = false;
+  if(direction==='enko')current.enko++;
+  else current.koen++;
 
-  showCard();
-}
+  if(current.enko>=2&&current.koen>=2){
 
-function showCard() {
-  const remaining = data.words.filter(w =>
-    w.date === studyDateKey && !w.learned
-  );
+   current.learned=true;
+   current.completed=today();
 
-  document.getElementById('studyInfo').textContent =
-    studyDateKey + ' · 남은 단어: ' + remaining.length + '개';
+   current.reviewStage=0;
 
-  const total = data.words.filter(w =>
-    w.date === studyDateKey
-  ).length;
+   current.reviewDates=[1,3,7]
+   .map(n=>addDays(today(),n));
 
-  const done = total - remaining.length;
+   current.reviewDone=[];
 
-  document.getElementById('studyProgress').style.width =
-    (total ? done / total * 100 : 100) + '%';
+  }else{
 
-  if (!queue.length) {
-    current = null;
+   queue.push(current);
 
-    document.getElementById('cardFront').textContent =
-      remaining.length ? '학습할 단어가 없습니다.' : '🎉 학습 완료!';
-
-    document.getElementById('cardDirection').textContent = '';
-    document.getElementById('cardHint').textContent = '단어를 추가해 보세요.';
-    document.getElementById('answerControls').classList.add('hidden');
-
-    return;
-  }
-
-  current = queue[0];
-  flipped = false;
-  direction = Math.random() < 0.5 ? 'enko' : 'koen';
-
-  displayCard();
-}
-
-function displayCard() {
-  if (!current) return;
-
-  document.getElementById('cardDirection').textContent =
-    direction === 'enko' ? '영어 → 한국어' : '한국어 → 영어';
-
-  document.getElementById('cardFront').textContent =
-    flipped
-      ? (direction === 'enko' ? current.meaning : current.en)
-      : (direction === 'enko' ? current.en : current.meaning);
-
-  document.getElementById('cardHint').textContent =
-    flipped ? '정답을 확인하세요.' : '카드를 눌러 정답 확인';
-
-  document.getElementById('answerControls').classList.toggle(
-    'hidden',
-    !flipped
-  );
-}
-
-function flipCard() {
-  if (!current || flipped) return;
-
-  flipped = true;
-  displayCard();
-}
-
-function markCorrect() {
-  if (!current || !flipped) return;
-
-  if (direction === 'enko') {
-    current.enko++;
-  } else {
-    current.koen++;
-  }
-
-  if (current.enko >= 2 && current.koen >= 2) {
-    current.learned = true;
-    current.completed = today();
-  } else {
-    queue.push(current);
   }
 
   queue.shift();
-  current = null;
 
   save();
-  showCard();
+ }
+
+ showCard();
 }
 
-function nextCard() {
-  if (!queue.length) return showCard();
+function nextCard(){
 
-  const first = queue.shift();
-  queue.push(first);
+ if(!queue.length)return;
 
-  current = null;
-  showCard();
+ queue.push(queue.shift());
+
+ showCard();
 }
 
-function studyDate(date) {
-  studyDateKey = date;
+function studyDate(date){
 
-  document.querySelectorAll('main section').forEach(s =>
-    s.classList.add('hidden')
-  );
+ studyDateKey=date;
 
-  document.getElementById('study').classList.remove('hidden');
+ reviewMode=false;
 
-  document.querySelectorAll('nav button').forEach(b =>
-    b.classList.remove('active')
-  );
+ document.querySelectorAll('main section')
+ .forEach(s=>s.classList.add('hidden'));
 
-  document.querySelectorAll('nav button')[2].classList.add('active');
+ document.getElementById('study').classList.remove('hidden');
 
-  startStudy();
+ document.querySelectorAll('nav button')
+ .forEach(b=>b.classList.remove('active'));
+
+ document.querySelectorAll('nav button')[2]
+ .classList.add('active');
+
+ startStudy();
 }
 
-function studySingle(id) {
-  const word = data.words.find(w => String(w.id) === String(id));
+function studySingle(id){
 
-  if (!word) return;
+ const w=data.words.find(x=>
+ String(x.id)===String(id)
+ );
 
-  studyDateKey = word.date;
+ if(!w)return;
 
-  queue = [
-    word,
-    ...data.words.filter(w =>
-      w.date === word.date &&
-      !w.learned &&
-      w.id !== word.id
-    )
-  ];
+ studyDateKey=w.date;
 
-  document.querySelectorAll('main section').forEach(s =>
-    s.classList.add('hidden')
-  );
+ studyDate(w.date);
 
-  document.getElementById('study').classList.remove('hidden');
+ queue=[w,...queue.filter(x=>x.id!==w.id)];
 
-  document.querySelectorAll('nav button').forEach(b =>
-    b.classList.remove('active')
-  );
-
-  document.querySelectorAll('nav button')[2].classList.add('active');
-
-  startStudy();
+ showCard();
 }
 
-function escapeHTML(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[c]);
+
+// ==============================
+// 6. 전체 단어 검색
+// ==============================
+
+function renderAllWords(){
+
+ const q=(document.getElementById('allSearch')
+ ?.value||'').toLowerCase();
+
+ const words=data.words.filter(w=>
+ w.en.toLowerCase().includes(q)||
+ w.meaning.toLowerCase().includes(q)
+ );
+
+ document.getElementById('allWords').innerHTML=
+
+ words.map(w=>`
+
+ <div class="word">
+
+ <div>
+
+ <b>${escapeHTML(w.en)}</b><br>
+
+ <span class="muted">
+ ${escapeHTML(w.meaning)}
+ </span><br>
+
+ <span class="muted">
+ ${w.date} · ${w.learned?'암기 완료':'암기 중'}
+ </span>
+
+ </div>
+
+ <button class="secondary"
+ onclick="studySingle('${w.id}')">
+ 학습
+ </button>
+
+ </div>
+
+ `).join('')||
+
+ '<p class="empty">검색 결과가 없습니다.</p>';
 }
 
-function renderAllWords() {
-  const q = (
-    document.getElementById('allSearch')?.value || ''
-  ).toLowerCase();
 
-  const words = data.words.filter(w =>
-    w.en.toLowerCase().includes(q) ||
-    w.meaning.toLowerCase().includes(q)
-  );
+// ==============================
+// 7. 캘린더 월 이동
+// ==============================
 
-  document.getElementById('allWords').innerHTML =
-    words.map(w => `
-      <div class="word">
-        <div>
-          <b>${escapeHTML(w.en)}</b><br>
-          <span class="muted">${escapeHTML(w.meaning)}</span><br>
-          <span class="muted">
-            ${w.date} · ${w.learned ? '암기 완료' : '암기 중'}
-          </span>
-        </div>
-        <button class="secondary"
-          onclick="studySingle('${w.id}')">
-          학습
-        </button>
-      </div>
-    `).join('') || '<p class="muted">검색 결과가 없습니다.</p>';
+function changeMonth(amount){
+
+ calendarDate.setDate(1);
+
+ calendarDate.setMonth(
+  calendarDate.getMonth()+amount
+ );
+
+ renderCalendar();
 }
 
-function reviewHTML() {
-  return '<p class="muted">단어장을 모두 암기하면 복습 일정을 확인할 수 있습니다.</p>';
+function goToday(){
+
+ calendarDate=new Date(today()+'T12:00:00');
+
+ selectedBookDate=today();
+
+ renderCalendar();
+
+ showSelectedBook();
 }
 
-function render() {
-  const words = data.words;
-  const learned = words.filter(w => w.learned);
+function selectCalendarDate(date){
 
-  document.getElementById('total').textContent = words.length;
-  document.getElementById('learned').textContent = learned.length;
-  document.getElementById('remaining').textContent =
-    words.length - learned.length;
+ selectedBookDate=date;
 
-  const todayWords = words.filter(w => w.date === today());
+ renderCalendar();
 
-  document.getElementById('todayInfo').textContent =
-    todayWords.length
-      ? todayWords.length + '개 단어 · 암기 완료 ' +
-        todayWords.filter(w => w.learned).length + '개'
-      : '오늘 추가한 단어가 없습니다.';
-
-  renderAllWords();
-
-  document.getElementById('homeReview').innerHTML = reviewHTML();
-  document.getElementById('reviewList').innerHTML = reviewHTML();
-
-  document.getElementById('bookList').innerHTML =
-    Object.keys(data.books).sort().reverse().map(date => {
-      const list = words.filter(w => w.date === date);
-
-      return `
-        <div class="word">
-          <div>
-            <b>${date}</b><br>
-            <span class="muted">
-              ${list.length}개 단어 · 암기 완료
-              ${list.filter(w => w.learned).length}개
-            </span>
-          </div>
-          <button class="secondary"
-            onclick="studyDate('${date}')">
-            학습
-          </button>
-        </div>
-      `;
-    }).join('') || '<p class="muted">아직 단어장이 없습니다.</p>';
-
-  document.getElementById('learnedList').innerHTML =
-    learned.map(w => `
-      <div class="word">
-        <div>
-          <b>${escapeHTML(w.en)}</b><br>
-          ${escapeHTML(w.meaning)}
-        </div>
-        <span class="muted">완료</span>
-      </div>
-    `).join('') ||
-    '<p class="muted">암기 완료 단어가 없습니다.</p>';
+ showSelectedBook();
 }
+
+
+// ==============================
+// 8. 캘린더 출력
+// ==============================
+
+function renderCalendar(){
+
+ const year=calendarDate.getFullYear();
+
+ const month=calendarDate.getMonth();
+
+ document.getElementById('calendarTitle').textContent=
+ `${year}년 ${month+1}월`;
+
+ const firstDay=new Date(year,month,1).getDay();
+
+ const lastDate=new Date(year,month+1,0).getDate();
+
+ const weekdays=['일','월','화','수','목','금','토'];
+
+ let html='<div class="calendar-grid">';
+
+ weekdays.forEach(day=>{
+
+  html+=`
+  <div class="calendar-weekday">
+  ${day}
+  </div>
+  `;
+
+ });
+
+ for(let i=0;i<firstDay;i++){
+
+  html+=`
+  <div class="calendar-day empty"></div>
+  `;
+
+ }
+
+ for(let day=1;day<=lastDate;day++){
+
+  const date=
+  `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+
+  const count=data.words.filter(w=>
+   w.date===date
+  ).length;
+
+  const isSelected=date===selectedBookDate;
+
+  const isToday=date===today();
+
+  html+=`
+
+  <button
+  class="calendar-day
+  ${isSelected?'selected':''}
+  ${isToday?'today':''}"
+  onclick="selectCalendarDate('${date}')">
+
+  <span>${day}</span>
+
+  ${count?
+  `<span class="count">${count}개</span>`:
+  ''}
+
+  </button>
+
+  `;
+
+ }
+
+ html+='</div>';
+
+ document.getElementById('calendar').innerHTML=html;
+}
+
+
+// ==============================
+// 9. 선택 날짜 단어장
+// ==============================
+
+function showSelectedBook(){
+
+ const date=selectedBookDate;
+
+ const container=
+ document.getElementById('selectedBookContent');
+
+ const words=data.words.filter(w=>
+  w.date===date
+ );
+
+ const learned=words.filter(w=>
+  w.learned
+ ).length;
+
+ container.innerHTML=`
+
+ <div class="book-select-info">
+
+ <b>📁 ${date}</b>
+
+ <div class="folder-info">
+
+ <span class="tag">
+ 전체 ${words.length}개
+ </span>
+
+ <span class="tag">
+ 암기 완료 ${learned}개
+ </span>
+
+ <span class="tag">
+ 암기 중 ${words.length-learned}개
+ </span>
+
+ </div>
+
+ </div>
+
+ ${words.map(w=>`
+
+ <div class="word">
+
+ <div>
+
+ <b>${escapeHTML(w.en)}</b><br>
+
+ <span class="muted">
+ ${escapeHTML(w.meaning)}
+ </span>
+
+ </div>
+
+ <button class="secondary"
+ onclick="studySingle('${w.id}')">
+ 학습
+ </button>
+
+ </div>
+
+ `).join('')||
+
+ '<p class="empty">저장된 단어가 없습니다.</p>'}
+
+ ${words.length?`
+
+ <button class="primary full"
+ onclick="studyDate('${date}')">
+
+ 이 날짜 단어 학습하기
+
+ </button>
+
+ `:''}
+
+ `;
+}
+
+
+// ==============================
+// 10. 암기 완료 단어
+// ==============================
+
+function renderLearned(){
+
+ const learned=data.words.filter(w=>w.learned);
+
+ document.getElementById('learnedList').innerHTML=
+
+ learned.map(w=>`
+
+ <div class="word">
+
+ <div>
+
+ <b>${escapeHTML(w.en)}</b><br>
+
+ <span class="muted">
+ ${escapeHTML(w.meaning)}
+ </span>
+
+ </div>
+
+ <span class="tag">✓ 완료</span>
+
+ </div>
+
+ `).join('')||
+
+ '<p class="empty">암기 완료한 단어가 없습니다.</p>';
+}
+
+
+// ==============================
+// 11. 날짜별 복습 일정
+// ==============================
+
+function renderReview(){
+
+ const words=data.words.filter(w=>w.learned);
+
+ const dates={};
+
+ words.forEach(w=>{
+
+  for(let i=w.reviewStage;i<3;i++){
+
+   const date=w.reviewDates[i];
+
+   if(!date)continue;
+
+   const done=w.reviewDone[i]||{};
+
+   const remaining=['enko','koen']
+   .filter(dir=>!done[dir]).length;
+
+   if(!remaining)continue;
+
+   dates[date]??=[];
+
+   dates[date].push({
+
+    word:w,
+    stage:i,
+    remaining
+
+   });
+
+  }
+
+ });
+
+ const sortedDates=Object.keys(dates).sort();
+
+ const due=sortedDates.filter(date=>
+  date<=today()
+ );
+
+ const dueWords=due.flatMap(date=>
+  dates[date]
+ );
+
+ document.getElementById('homeReview').innerHTML=
+
+ dueWords.map(item=>`
+
+ <div class="word">
+
+ <div>
+
+ <b>${escapeHTML(item.word.en)}</b><br>
+
+ <span class="muted">
+ ${escapeHTML(item.word.meaning)}
+ </span>
+
+ </div>
+
+ <span class="tag">복습 필요</span>
+
+ </div>
+
+ `).join('')||
+
+ '<p class="empty">오늘 예정된 복습이 없습니다.</p>';
+
+ document.getElementById('reviewList').innerHTML=
+
+ sortedDates.map(date=>{
+
+  const list=dates[date];
+
+  const isDue=date<=today();
+
+  return `
+
+  <details class="book-folder"
+  ${isDue?'open':''}>
+
+  <summary>
+
+  <div class="folder-title">
+
+  <span>📁 ${date}</span>
+
+  <span class="tag">
+  ${isDue?'복습 필요':'예정'}
+  </span>
+
+  </div>
+
+  <div class="muted" style="margin-top:8px">
+
+  ${list.length}개 단어 복습 예정
+
+  </div>
+
+  </summary>
+
+  <div class="folder-content">
+
+  ${list.map(item=>`
+
+  <div class="word">
+
+  <div>
+
+  <b>${escapeHTML(item.word.en)}</b><br>
+
+  <span class="muted">
+  ${escapeHTML(item.word.meaning)}
+  </span>
+
+  </div>
+
+  <span class="muted">
+  ${item.remaining}회 확인
+  </span>
+
+  </div>
+
+  `).join('')}
+
+  ${isDue?`
+
+  <button class="primary full"
+  onclick="startReview()">
+
+  복습 시작하기
+
+  </button>
+
+  `:''}
+
+  </div>
+
+  </details>
+
+  `;
+
+ }).join('')||
+
+ '<p class="empty">복습 일정이 없습니다.</p>';
+}
+
+
+// ==============================
+// 12. 전체 화면 갱신
+// ==============================
+
+function render(){
+
+ const words=data.words;
+
+ const learned=words.filter(w=>w.learned);
+
+ const todayWords=words.filter(w=>
+  w.date===today()
+ );
+
+ document.getElementById('total').textContent=
+ words.length;
+
+ document.getElementById('learned').textContent=
+ learned.length;
+
+ document.getElementById('remaining').textContent=
+ words.length-learned.length;
+
+ document.getElementById('todayInfo').textContent=
+
+ todayWords.length?
+
+ todayWords.length+'개 단어 · 암기 완료 '+
+ todayWords.filter(w=>w.learned).length+'개':
+
+ '오늘 추가한 단어가 없습니다.';
+
+ renderAllWords();
+
+ renderReview();
+
+ renderCalendar();
+
+ showSelectedBook();
+
+ renderLearned();
+}
+
+
+// ==============================
+// 13. 최초 실행
+// ==============================
 
 render();
 
 </script>
-</main>
+
 </body>
 </html>
